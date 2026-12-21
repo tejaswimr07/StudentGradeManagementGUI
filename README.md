@@ -48,7 +48,19 @@ A C# Windows Forms application for managing student records, calculating grades,
 - `frmLogin.cs` – Login form.
 - `frmRegister.cs` – Registration form.
 - `Form1.cs` – Main student management form.
+## Screenshots
 
+### Login Form
+![Login Form](Screenshots/Login.png)
+
+### Registration Form
+![Registration Form](Screenshots/Register.png)
+
+### Student Management Form
+![Student Management Form](Screenshots/StudentManagement.png)
+
+### Student Records
+![Student Records](Screenshots/StudentRecords.png)
 ## Author
 
 Tejaswi M R
