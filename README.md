@@ -56,7 +56,7 @@ A C# Windows Forms application for managing student records, calculating grades,
 
 1\. Open SQL Server Management Studio.
 
-2\. Open `StudentGradeDB.sql`.
+2\. Open `StudentGradeDb.sql`.
 
 3\. Execute the script to create the database tables.
 
