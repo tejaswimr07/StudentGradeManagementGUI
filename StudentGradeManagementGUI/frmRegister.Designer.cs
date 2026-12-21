@@ -184,7 +184,7 @@
             Name = "frmRegister";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "User Registration";
-            Load += frmRegister_Load;
+            //Load += frmRegister_Load;
             ResumeLayout(false);
             PerformLayout();
         }

@@ -165,7 +165,7 @@
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Student Management-Login";
-            Load += frmLogin_Load;
+            //Load += frmLogin_Load;
             ResumeLayout(false);
             PerformLayout();
         }

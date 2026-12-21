@@ -19,12 +19,6 @@ namespace StudentGradeManagementGUI
             InitializeComponent();
             loginForm = login;
         }
-
-        private void frmRegister_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnRegister_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtUsername.Text))
@@ -46,11 +40,11 @@ namespace StudentGradeManagementGUI
                 return;
             }
 
-            if(txtPassword.Text.Length < 8 ||
+            if (txtPassword.Text.Length < 8 ||
     !txtPassword.Text.Any(char.IsUpper) ||
     !txtPassword.Text.Any(char.IsLower) ||
     !txtPassword.Text.Any(char.IsDigit))
-{
+            {
                 MessageBox.Show("Password must contain at least 8 characters, including uppercase, lowercase and a number.");
                 txtPassword.Focus();
                 return;

@@ -178,7 +178,6 @@
             lblMarks3.Size = new Size(84, 25);
             lblMarks3.TabIndex = 4;
             lblMarks3.Text = "Marks 3:";
-            lblMarks3.Click += label5_Click;
             // 
             // lblMarks2
             // 
@@ -188,7 +187,6 @@
             lblMarks2.Size = new Size(84, 25);
             lblMarks2.TabIndex = 4;
             lblMarks2.Text = "Marks 2:";
-            lblMarks2.Click += label5_Click;
             // 
             // lblMarks1
             // 
@@ -198,7 +196,6 @@
             lblMarks1.Size = new Size(84, 25);
             lblMarks1.TabIndex = 4;
             lblMarks1.Text = "Marks 1:";
-            lblMarks1.Click += label5_Click;
             // 
             // lblAge
             // 
@@ -208,7 +205,6 @@
             lblAge.Size = new Size(51, 25);
             lblAge.TabIndex = 4;
             lblAge.Text = "Age:";
-            lblAge.Click += label5_Click;
             // 
             // lblName
             // 
@@ -420,9 +416,9 @@
             btnViewAll.FlatAppearance.BorderSize = 0;
             btnViewAll.FlatStyle = FlatStyle.Flat;
             btnViewAll.ForeColor = Color.White;
-            btnViewAll.Location = new Point(885, 308);
+            btnViewAll.Location = new Point(760, 271);
             btnViewAll.Name = "btnViewAll";
-            btnViewAll.Size = new Size(94, 31);
+            btnViewAll.Size = new Size(146, 31);
             btnViewAll.TabIndex = 10;
             btnViewAll.Text = "View All";
             btnViewAll.UseVisualStyleBackColor = false;
