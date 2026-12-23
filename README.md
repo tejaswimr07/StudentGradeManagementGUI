@@ -4,40 +4,30 @@ A C# Windows Forms application for managing student records, calculating grades,
 
 ## Features
 
-- User Login and Registration
-- Secure password hashing using PBKDF2
-- Add new student records
-- View all student records
-- Search students by ID
-- Update student details
-- Delete student records
-- Automatic calculation of total marks, average, percentage, and grade
+- User registration and login with salted PBKDF2 password hashing
+- Add, view, search (by ID), update and delete student records
+- Automatic calculation of total, average, percentage and grade
 - Input validation
-- SQL Server database integration
-- Logout functionality
 
 ## Grading Scale
+
+Each student has marks in three subjects, each out of 100. The percentage is the total marks out of 300.
 
 | Percentage | Grade |
 |---|---|
 | 90 and above | A+ |
-| 80 to 89 | A |
-| 70 to 79 | B |
-| Below 70 | C |
-
-## Technologies Used
-
-- C#
-- .NET Windows Forms
-- Microsoft SQL Server
-- SQL Server Management Studio (SSMS)
-- Visual Studio 2026
+| 80 to below 90 | A |
+| 70 to below 80 | B |
+| 60 to below 70 | C |
+| 50 to below 60 | D |
+| Below 50 | F |
 
 ## Requirements
 
 - Windows
-- Visual Studio with the ".NET desktop development" workload
-- Microsoft SQL Server (Express or LocalDB is enough)
+- Visual Studio 2026 with the ".NET desktop development" workload
+- .NET 10 SDK
+- Microsoft SQL Server (the default setup uses SQL Server Express)
 - SQL Server Management Studio (SSMS)
 
 ## Database Setup
@@ -48,34 +38,15 @@ A C# Windows Forms application for managing student records, calculating grades,
 git clone https://github.com/tejaswimr07/StudentGradeManagementGUI.git
 ```
 
-2. Open SQL Server Management Studio.
-3. Open `StudentGradeDb.sql`.
-4. Execute the script to create the database and tables. If the script does not create the database, create a database named `StudentGradeDb` first and then run it.
-5. Update the connection string in `DatabaseConnection.cs` if your SQL Server instance is different.
+2. Open SSMS and connect to your SQL Server instance.
+3. Open `StudentGradeDb.sql` and execute it. It creates the `StudentGradeDB` database and its tables.
+4. If your instance is not `.\SQLEXPRESS`, update the connection string in `DatabaseConnection.cs`. For LocalDB, use `(localdb)\MSSQLLocalDB` as the Data Source.
 
 ## How to Run
 
 1. Open `StudentGradeManagementGUI.slnx` in Visual Studio.
 2. Press **F5** to run the application.
 3. Register a new account, then log in.
-
-## Login and Registration
-
-- New users can create an account using the registration form.
-- Registered users can log in to access the application.
-- Passwords are stored as salted PBKDF2 hashes.
-
-## Project Structure
-
-- `Data/` – Database repository classes.
-  - `StudentRepository.cs` – Student database operations.
-  - `UserRepository.cs` – User authentication and registration.
-- `Student.cs` – Student model.
-- `DatabaseConnection.cs` – SQL Server connection.
-- `PasswordHelper.cs` – Password hashing.
-- `frmLogin.cs` – Login form.
-- `frmRegister.cs` – Registration form.
-- `Form1.cs` – Main student management form.
 
 ## Screenshots
 
@@ -90,12 +61,6 @@ git clone https://github.com/tejaswimr07/StudentGradeManagementGUI.git
 
 ### Student Records
 ![Student Records](Screenshots/StudentRecords.png)
-
-## Future Improvements
-
-- Search students by name
-- Export student records to Excel or PDF
-- Role-based access (Admin and Teacher)
 
 ## Author
 
