@@ -16,6 +16,15 @@ A C# Windows Forms application for managing student records, calculating grades,
 - SQL Server database integration
 - Logout functionality
 
+## Grading Scale
+
+| Percentage | Grade |
+|---|---|
+| 90 and above | A+ |
+| 80 to 89 | A |
+| 70 to 79 | B |
+| Below 70 | C |
+
 ## Technologies Used
 
 - C#
@@ -24,12 +33,31 @@ A C# Windows Forms application for managing student records, calculating grades,
 - SQL Server Management Studio (SSMS)
 - Visual Studio 2026
 
+## Requirements
+
+- Windows
+- Visual Studio with the ".NET desktop development" workload
+- Microsoft SQL Server (Express or LocalDB is enough)
+- SQL Server Management Studio (SSMS)
+
 ## Database Setup
 
-1. Open SQL Server Management Studio.
-2. Open `StudentGradeDb.sql`.
-3. Execute the script to create the database tables.
-4. Update the connection string in `DatabaseConnection.cs` if your SQL Server instance is different.
+1. Clone the repository:
+
+```
+git clone https://github.com/tejaswimr07/StudentGradeManagementGUI.git
+```
+
+2. Open SQL Server Management Studio.
+3. Open `StudentGradeDb.sql`.
+4. Execute the script to create the database and tables. If the script does not create the database, create a database named `StudentGradeDb` first and then run it.
+5. Update the connection string in `DatabaseConnection.cs` if your SQL Server instance is different.
+
+## How to Run
+
+1. Open `StudentGradeManagementGUI.slnx` in Visual Studio.
+2. Press **F5** to run the application.
+3. Register a new account, then log in.
 
 ## Login and Registration
 
@@ -62,6 +90,12 @@ A C# Windows Forms application for managing student records, calculating grades,
 
 ### Student Records
 ![Student Records](Screenshots/StudentRecords.png)
+
+## Future Improvements
+
+- Search students by name
+- Export student records to Excel or PDF
+- Role-based access (Admin and Teacher)
 
 ## Author
 
