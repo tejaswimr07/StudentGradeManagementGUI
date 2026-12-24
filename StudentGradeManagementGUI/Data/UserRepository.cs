@@ -9,6 +9,24 @@ namespace StudentGradeManagementGUI.Data
     {
         private DatabaseConnection db = new DatabaseConnection();
 
+        // CHECK WHETHER A USERNAME IS ALREADY TAKEN
+        public bool UserExists(string username)
+        {
+            using (SqlConnection connection = db.GetConnection())
+            {
+                connection.Open();
+
+                string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
+                    int count = Convert.ToInt32(command.ExecuteScalar());
+                    return count > 0;
+                }
+            }
+        }
+
         // CREATE USER
         public void AddUser(string username, string password)
         {
