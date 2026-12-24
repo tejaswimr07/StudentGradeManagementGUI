@@ -1,33 +1,50 @@
 # Student Grade Management System
 
-A C# Windows Forms application for managing student records, calculating grades, and storing information in a SQL Server database.
+A C# Windows Forms application for managing student records, calculating grades, and storing information in a SQL Server database. It includes a secure login and registration system.
 
 ## Features
 
-- User registration and login with salted PBKDF2 password hashing
-- Add, view, search (by ID), update and delete student records
-- Automatic calculation of total, average, percentage and grade
-- Input validation
+- User login and registration
+- Password rules: at least 8 characters with an uppercase letter, a lowercase letter and a number
+- Passwords are never stored as plain text (salted PBKDF2 hashing)
+- Duplicate usernames are blocked
+- Add new student records
+- View all student records
+- Search students by ID
+- Update student details
+- Delete student records
+- Automatic calculation of total marks, average, percentage, and grade
+- Input validation (keypress filters and range checks)
+- Confirmation dialogs for clear, delete and logout
+- Friendly error messages if the database is not available
+- Logout functionality
 
 ## Grading Scale
-
-Each student has marks in three subjects, each out of 100. The percentage is the total marks out of 300.
 
 | Percentage | Grade |
 |---|---|
 | 90 and above | A+ |
-| 80 to below 90 | A |
-| 70 to below 80 | B |
-| 60 to below 70 | C |
-| 50 to below 60 | D |
+| 80 to 89 | A |
+| 70 to 79 | B |
+| 60 to 69 | C |
+| 50 to 59 | D |
 | Below 50 | F |
+
+Percentage = (Marks1 + Marks2 + Marks3) / 3, where each subject is out of 100.
+
+## Technologies Used
+
+- C#
+- .NET Windows Forms
+- Microsoft SQL Server Express
+- SQL Server Management Studio (SSMS)
+- Visual Studio 2026
 
 ## Requirements
 
 - Windows
-- Visual Studio 2026 with the ".NET desktop development" workload
-- .NET 10 SDK
-- Microsoft SQL Server (the default setup uses SQL Server Express)
+- Visual Studio with the ".NET desktop development" workload
+- Microsoft SQL Server Express (instance name: SQLEXPRESS)
 - SQL Server Management Studio (SSMS)
 
 ## Database Setup
@@ -38,15 +55,36 @@ Each student has marks in three subjects, each out of 100. The percentage is the
 git clone https://github.com/tejaswimr07/StudentGradeManagementGUI.git
 ```
 
-2. Open SSMS and connect to your SQL Server instance.
-3. Open `StudentGradeDb.sql` and execute it. It creates the `StudentGradeDB` database and its tables.
-4. If your instance is not `.\SQLEXPRESS`, update the connection string in `DatabaseConnection.cs`. For LocalDB, use `(localdb)\MSSQLLocalDB` as the Data Source.
+2. Open SQL Server Management Studio.
+3. Open `StudentGradeDb.sql`.
+4. Execute the script to create the database and tables. If the script does not create the database, create a database named `StudentGradeDB` first and then run it.
+5. The default connection string in `DatabaseConnection.cs` uses `.\SQLEXPRESS` and Windows Authentication. Update it if your SQL Server instance is different.
 
 ## How to Run
 
 1. Open `StudentGradeManagementGUI.slnx` in Visual Studio.
 2. Press **F5** to run the application.
 3. Register a new account, then log in.
+
+## Security
+
+- **Password hashing:** PBKDF2 with SHA-256, 100,000 iterations, a random 16-byte salt for every user and a 32-byte hash.
+- **Safe login check:** the entered password is hashed with the stored salt and compared in constant time.
+- **SQL injection protection:** every database query uses parameters.
+- **Generic login error:** the app never tells the user whether the username or the password was wrong.
+
+## Project Structure
+
+- `Data/` – Database repository classes.
+  - `StudentRepository.cs` – Student database operations.
+  - `UserRepository.cs` – User authentication and registration.
+- `Student.cs` – Student model and grade calculation.
+- `DatabaseConnection.cs` – SQL Server connection.
+- `PasswordHelper.cs` – Password hashing.
+- `frmLogin.cs` – Login form.
+- `frmRegister.cs` – Registration form.
+- `frmStudentManagement.cs` – Main student management form.
+- `StudentGradeDb.sql` – Database script.
 
 ## Screenshots
 
