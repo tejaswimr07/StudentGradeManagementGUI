@@ -28,7 +28,7 @@ namespace StudentGradeManagementGUI.Data
                             student.Marks1 = Convert.ToDecimal(reader["Marks1"]);
                             student.Marks2 = Convert.ToDecimal(reader["Marks2"]);
                             student.Marks3 = Convert.ToDecimal(reader["Marks3"]);
-                            CalculateResults(student);
+                            student.CalculateResults();
                             students.Add(student);
                         }
                     }
@@ -56,7 +56,7 @@ namespace StudentGradeManagementGUI.Data
                             student.Marks1 = Convert.ToDecimal(reader["Marks1"]);
                             student.Marks2 = Convert.ToDecimal(reader["Marks2"]);
                             student.Marks3 = Convert.ToDecimal(reader["Marks3"]);
-                            CalculateResults(student);
+                            student.CalculateResults();
                             return student;
                         }
                     }
@@ -126,27 +126,6 @@ namespace StudentGradeManagementGUI.Data
                     return rowsAffected > 0;
                 }
             }
-        }
-        private void CalculateResults(Student student)
-        {
-            student.Total = student.Marks1 + student.Marks2 + student.Marks3;
-
-            student.Average = student.Total / 3;
-
-            student.Percentage = student.Total / 3;
-
-            if (student.Percentage >= 90)
-                student.Grade = "A+";
-            else if (student.Percentage >= 80)
-                student.Grade = "A";
-            else if (student.Percentage >= 70)
-                student.Grade = "B";
-            else if (student.Percentage >= 60)
-                student.Grade = "C";
-            else if (student.Percentage >= 50)
-                student.Grade = "D";
-            else
-                student.Grade = "F";
         }
         public bool StudentExists(int studentID)
         {

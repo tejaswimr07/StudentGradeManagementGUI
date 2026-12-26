@@ -96,7 +96,7 @@
             lblConfirmPassword.AutoSize = true;
             lblConfirmPassword.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblConfirmPassword.ForeColor = Color.DarkSlateGray;
-            lblConfirmPassword.Location = new Point(26, 200);
+            lblConfirmPassword.Location = new Point(23, 214);
             lblConfirmPassword.Name = "lblConfirmPassword";
             lblConfirmPassword.Size = new Size(156, 23);
             lblConfirmPassword.TabIndex = 5;
@@ -104,7 +104,7 @@
             // 
             // txtConfirmPassword
             // 
-            txtConfirmPassword.Location = new Point(196, 200);
+            txtConfirmPassword.Location = new Point(194, 213);
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.Size = new Size(250, 27);
             txtConfirmPassword.TabIndex = 6;
@@ -117,7 +117,7 @@
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegister.ForeColor = Color.White;
-            btnRegister.Location = new Point(194, 261);
+            btnRegister.Location = new Point(188, 285);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(140, 40);
             btnRegister.TabIndex = 7;
@@ -132,7 +132,7 @@
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnBack.ForeColor = Color.RoyalBlue;
-            btnBack.Location = new Point(194, 319);
+            btnBack.Location = new Point(188, 342);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(140, 40);
             btnBack.TabIndex = 8;
@@ -143,7 +143,7 @@
             // chkShowPassword
             // 
             chkShowPassword.AutoSize = true;
-            chkShowPassword.Location = new Point(452, 153);
+            chkShowPassword.Location = new Point(196, 183);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(132, 24);
             chkShowPassword.TabIndex = 9;
@@ -154,7 +154,7 @@
             // chkShowConfirmPassword
             // 
             chkShowConfirmPassword.AutoSize = true;
-            chkShowConfirmPassword.Location = new Point(452, 199);
+            chkShowConfirmPassword.Location = new Point(196, 246);
             chkShowConfirmPassword.Name = "chkShowConfirmPassword";
             chkShowConfirmPassword.Size = new Size(132, 24);
             chkShowConfirmPassword.TabIndex = 10;
@@ -184,7 +184,6 @@
             Name = "frmRegister";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "User Registration";
-            //Load += frmRegister_Load;
             ResumeLayout(false);
             PerformLayout();
         }

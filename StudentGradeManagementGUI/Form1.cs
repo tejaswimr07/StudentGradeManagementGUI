@@ -18,28 +18,9 @@ namespace StudentGradeManagementGUI
             dgvStudents.Visible = false;
             this.FormClosed += frmStudentManagement_FormClosed;
         }
-        private void frmStudentManagement_FormClosed(object? sender,FormClosedEventArgs e)
+        private void frmStudentManagement_FormClosed(object? sender, FormClosedEventArgs e)
         {
             Application.Exit();
-        }        
-        // CALCULATE STUDENT RESULTS
-        private void CalculateResults(Student student)
-        {
-            student.Total = student.Marks1 + student.Marks2 + student.Marks3;
-            student.Average = student.Total / 3;
-            student.Percentage = (student.Total / 300) * 100;
-            if (student.Percentage >= 90)
-                student.Grade = "A+";
-            else if (student.Percentage >= 80)
-                student.Grade = "A";
-            else if (student.Percentage >= 70)
-                student.Grade = "B";
-            else if (student.Percentage >= 60)
-                student.Grade = "C";
-            else if (student.Percentage >= 50)
-                student.Grade = "D";
-            else
-                student.Grade = "F";
         }
         // VALIDATE STUDENT DETAILS
         private bool ValidateStudentDetails(out string name, out int age, out decimal marks1, out decimal marks2, out decimal marks3)
@@ -169,7 +150,7 @@ namespace StudentGradeManagementGUI
             student.Marks1 = marks1;
             student.Marks2 = marks2;
             student.Marks3 = marks3;
-            CalculateResults(student);
+            student.CalculateResults();
             // SAVE STUDENT TO DATABASE
             try
             {
@@ -281,7 +262,7 @@ namespace StudentGradeManagementGUI
             student.Marks1 = marks1;
             student.Marks2 = marks2;
             student.Marks3 = marks3;
-            CalculateResults(student);
+            student.CalculateResults();
             // UPDATE STUDENT IN DATABASE
             try
             {
@@ -395,5 +376,10 @@ namespace StudentGradeManagementGUI
                 this.Close();
             }
         }
+        private void frmStudentManagement_Load(object sender, EventArgs e)
+        {
+
+        }
+
     }
 }

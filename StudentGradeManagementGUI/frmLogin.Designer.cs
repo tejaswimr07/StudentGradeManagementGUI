@@ -96,7 +96,7 @@
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogin.ForeColor = Color.White;
-            btnLogin.Location = new Point(218, 218);
+            btnLogin.Location = new Point(193, 243);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(120, 40);
             btnLogin.TabIndex = 5;
@@ -111,7 +111,7 @@
             btnExit.FlatStyle = FlatStyle.Flat;
             btnExit.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnExit.ForeColor = Color.White;
-            btnExit.Location = new Point(220, 275);
+            btnExit.Location = new Point(331, 243);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(120, 40);
             btnExit.TabIndex = 6;
@@ -126,7 +126,7 @@
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegister.ForeColor = Color.RoyalBlue;
-            btnRegister.Location = new Point(94, 275);
+            btnRegister.Location = new Point(53, 243);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(120, 40);
             btnRegister.TabIndex = 7;
@@ -137,7 +137,7 @@
             // chkShowPassword
             // 
             chkShowPassword.AutoSize = true;
-            chkShowPassword.Location = new Point(319, 173);
+            chkShowPassword.Location = new Point(218, 204);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(132, 24);
             chkShowPassword.TabIndex = 8;
@@ -165,7 +165,6 @@
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Student Management-Login";
-            //Load += frmLogin_Load;
             ResumeLayout(false);
             PerformLayout();
         }

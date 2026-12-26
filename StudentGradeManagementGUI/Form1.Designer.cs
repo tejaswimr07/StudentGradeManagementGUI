@@ -604,6 +604,7 @@
             Name = "frmStudentManagement";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Student Grade Management System";
+            Load += frmStudentManagement_Load;
             grpStudentDetails.ResumeLayout(false);
             grpStudentDetails.PerformLayout();
             grpResults.ResumeLayout(false);
