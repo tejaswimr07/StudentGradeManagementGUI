@@ -23,6 +23,7 @@ namespace StudentGradeManagementGUI
             Application.Exit();
         }
         // VALIDATE STUDENT DETAILS
+
         private bool ValidateStudentDetails(out string name, out int age, out decimal marks1, out decimal marks2, out decimal marks3)
         {
             name = txtName.Text.Trim();
@@ -30,38 +31,66 @@ namespace StudentGradeManagementGUI
             marks1 = 0;
             marks2 = 0;
             marks3 = 0;
+
             if (string.IsNullOrWhiteSpace(name))
             {
                 MessageBox.Show("Enter Student Name.");
                 txtName.Focus();
                 return false;
             }
+
             if (!int.TryParse(txtAge.Text, out age) || age <= 0 || age > 100)
             {
                 MessageBox.Show("Enter a valid age between 1 and 100.");
                 txtAge.Focus();
                 return false;
             }
+
             if (!decimal.TryParse(txtMarks1.Text, out marks1) || marks1 < 0 || marks1 > 100)
             {
                 MessageBox.Show("Subject 1 marks must be between 0 and 100.");
                 txtMarks1.Focus();
                 return false;
             }
+
+            if (decimal.Round(marks1, 2) != marks1)
+            {
+                MessageBox.Show("Subject 1 marks cannot have more than 2 decimal places.");
+                txtMarks1.Focus();
+                return false;
+            }
+
             if (!decimal.TryParse(txtMarks2.Text, out marks2) || marks2 < 0 || marks2 > 100)
             {
                 MessageBox.Show("Subject 2 marks must be between 0 and 100.");
                 txtMarks2.Focus();
                 return false;
             }
+
+            if (decimal.Round(marks2, 2) != marks2)
+            {
+                MessageBox.Show("Subject 2 marks cannot have more than 2 decimal places.");
+                txtMarks2.Focus();
+                return false;
+            }
+
             if (!decimal.TryParse(txtMarks3.Text, out marks3) || marks3 < 0 || marks3 > 100)
             {
                 MessageBox.Show("Subject 3 marks must be between 0 and 100.");
                 txtMarks3.Focus();
                 return false;
             }
+
+            if (decimal.Round(marks3, 2) != marks3)
+            {
+                MessageBox.Show("Subject 3 marks cannot have more than 2 decimal places.");
+                txtMarks3.Focus();
+                return false;
+            }
+
             return true;
         }
+
         // DISPLAY STUDENT RESULTS IN TEXTBOXES
         private void DisplayResults(Student student)
         {
